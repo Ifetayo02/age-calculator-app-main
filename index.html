@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="style.css">
+
+  <title>Age calculator app</title>
+
+
+  <style>
+    .attribution {
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .attribution a {
+      color: hsl(228, 45%, 44%);
+    }
+
+    .input-error {
+      border: 2px solid #f08183;
+      color: hsl (0, 100%, 67%);
+    }
+
+    .required-hint {
+      font-size: .8rem;
+      color: #f08183;
+      margin-top: 10px;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body class="bg-[#f0f0f0] font-poppins h-screen flex items-center font-poppins">
+  <div
+    class=" bg-[#ffff] w-full md:w-[fit-content] h-96 mx-auto flex flex-col justify-center  items-center rounded-br-[150px] rounded-lg font-bold py-6 md:px-2 mx-6 px-4 container sm:w-4/5 md:w-3/5 ">
+    <div class="flex  text-[#8c8c8c] gap-4 md:pl-14 flex-col md:text-3xl font-bold justify-start text-left">
+      <div class="flex gap-4 justify-start text-left pl-4">
+        <div class="flex flex-col gap-2"><label for="day">Day</label>
+          <input type="number" placeholder=" DD" id="day" min="1" max="31"
+            class="border border-1 rounded-sm w-24 cursor-pointer hover:border-[#864cff]">
+          <p class="required-hint" id="error-msg1"></p>
+        </div>
+        <div class=" flex flex-col gap-2">
+          <label for="day"> Month</label>
+          <input type="number" placeholder=" MM" id="month" min="1" max="12"
+            class="border border-1 rounded-sm w-24 cursor-pointer hover:border-[#864cff]">
+          <p class="required-hint" id="error-msg2"></p>
+        </div>
+        <div class=" flex flex-col gap-2">
+          <label for="day"> Year</label>
+          <input type="number" placeholder="YYYY" id="year" min="1900"
+            class="border border-1 rounded-sm w-24 cursor-pointer hover:border-[#864cff]">
+          <p class="required-hint" id="error-msg3"></p>
+        </div>
+      </div>
+      <div class="flex items-center md:w-120 gap-4  relative p-8 md:p-0 justify-center md:justify-end">
+        <hr class="border-[#efefef] border-2  block container ">
+        <button class="bg-[#864cff] rounded-full p-4 md:mr-4 hover:bg-black cursor-pointer absolute md:relative mx-auto"
+          onclick="calculateAge()">
+          <img src="./assets/images/icon-arrow.svg" alt="">
+        </button>
+      </div>
+
+      <div class="text-5xl font-bold text-[#131313] justify-start text-left pl-4" id="result">
+        <b class="text-[#864cff]" id="result1">--</b> years <br>
+        <b class="text-[#864cff]" id="result2">--</b> months <br>
+        <b class="text-[#864cff]" id="result3">--</b> days
+      </div>
+    </div>
+
+
+
+
+  </div>
+</body>
+<script>
+  const calculateAge = (day, month, year) => {
+    const userDay = Number(document.getElementById('day').value);
+    const userMonth = Number(document.getElementById('month').value);
+    const userYear = Number(document.getElementById('year').value);
+    const today = new Date();
+    const birthDate = new Date(userYear, userMonth - 1, userDay);
+    let currentYear = today.getFullYear();
+    let currentMonth = today.getMonth() + 1;
+    let currentDay = today.getDate();
+    if (userDay == '' || userMonth == '' || userDay == '') {
+      document.getElementById('day').classList.add('input-error');
+      document.getElementById('month').classList.add('input-error');
+      document.getElementById('year').classList.add('input-error');
+      document.getElementById('error-msg1').textContent = 'This field is required';
+      document.getElementById('error-msg2').textContent = 'This field is required';
+      document.getElementById('error-msg3').textContent = 'This field is required';
+
+    } else if ((userDay > 31 || userDay < 0) || (userMonth > 12 || userMonth < 0) || (userYear > currentYear)) {
+      document.getElementById('day').classList.add('input-error');
+      document.getElementById('month').classList.add('input-error');
+      document.getElementById('year').classList.add('input-error');
+      document.getElementById('error-msg1').textContent = 'Must be a valid day';
+      document.getElementById('error-msg2').textContent = 'Must be a valid month';
+      document.getElementById('error-msg3').textContent = 'Must be in the past';
+
+    }  else {
+         document.getElementById('day').classList.remove('input-error');
+      document.getElementById('month').classList.remove('input-error');
+      document.getElementById('year').classList.remove('input-error');
+      document.getElementById('error-msg1').textContent = '';
+      document.getElementById('error-msg2').textContent = '';
+      document.getElementById('error-msg3').textContent = '';
+
+      let years = today.getFullYear() - birthDate.getFullYear();
+      let months = today.getMonth() - birthDate.getMonth();
+      let days = today.getDate() - birthDate.getDate();
+      if (days < 0) {
+        months--;
+        const prevMonth = new Date(currentYear, currentMonth - 1, 0).getDate();
+        days = prevMonth + days;
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      console.log(today);
+
+      console.log(years);
+      console.log(months);
+      console.log(days);
+
+
+
+      result1.innerHTML = years;
+      result2.innerHTML = months;
+      result3.innerHTML = days;
+
+    }
+  }
+
+
+
+  // let days=Number(day);
+  // let months=Number(month);
+  // let years=Number(year)
+</script>
+
+</html>
